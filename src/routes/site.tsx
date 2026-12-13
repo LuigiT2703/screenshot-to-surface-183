@@ -12,8 +12,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { Brand } from "../components/petzap";
-const WHATSAPP_CONTATO = "5511999999999";
-const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_CONTATO}?text=Oi!%20Vi%20o%20PetZap%20e%20quero%20testar%20no%20meu%20banho%20e%20tosa.`;
+import { WHATSAPP_LINK } from "../config";
 export const Route = createFileRoute("/site")({
   head: () => ({
     meta: [
@@ -35,7 +34,12 @@ export const Route = createFileRoute("/site")({
 });
 function CTA() {
   return (
-    <a className="button-primary" href={WHATSAPP_LINK} target="_blank" rel="noopener noreferrer">
+    <a
+      className="button-primary cta"
+      href={WHATSAPP_LINK}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       Quero testar grátis <ArrowUpRight size={19} />
     </a>
   );
@@ -53,7 +57,8 @@ function Site() {
           <a href="#plano">Seu plano</a>
         </nav>
         <Link to="/" className="button-outline">
-          Explorar demonstração <ArrowRight size={16} />
+          <span className="nav-demo-long">Explorar demonstração</span>
+          <span className="nav-demo-short">Ver demo</span> <ArrowRight size={16} />
         </Link>
       </header>
       <section className="landing-hero">
@@ -115,7 +120,7 @@ function Site() {
                 <span className="message-label">
                   <Bot size={12} /> PetZap
                 </span>
-                <p>Olá! O banho fica R$ 60. Temos sábado às 10h ou às 14h. Qual fica melhor?</p>
+                <p>Olá! O banho fica R$ 60. Temos sábado às 10h ou às 12h. Qual fica melhor?</p>
                 <small>09:41</small>
               </div>
               <div className="message message-tutor">

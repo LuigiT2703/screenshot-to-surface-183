@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## PetZap architecture
+- Keep prototype data in a React context above the route outlet; never persist or call external services, so demo edits survive navigation but reset on refresh.
+- Keep mock appointment rules and seed data in src/lib/petzap-demo.ts and test business rules in src/test/petzap-demo.test.ts.
+- Use individual file routes for Agenda, Conversas, Clientes, Ajustes and /site, with shared UI in src/components/petzap.tsx.
+- Keep palette and typography in src/styles.css with semantic tokens; the app is mobile-first with bottom navigation and a desktop sidebar.

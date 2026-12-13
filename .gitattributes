@@ -1,0 +1,5 @@
+# Mantém LF no repositório e na cópia local (Windows usa CRLF por padrão)
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary

@@ -89,7 +89,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:description", content: "Agenda e assistente para pequenos banhos e tosas." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      
     ],
     links: [
       {
@@ -97,7 +96,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;450;500;550;600;650;700;750&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;450;500;550;600;650;700;750&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -126,7 +128,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <DemoProvider><Outlet /></DemoProvider> breaks all child routes. */}
-      <DemoProvider><Outlet /></DemoProvider>
+      <DemoProvider>
+        <Outlet />
+      </DemoProvider>
     </QueryClientProvider>
   );
 }

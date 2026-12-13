@@ -35,7 +35,6 @@ import {
   addDays,
   availableTimes,
   dayOfWeek,
-  defaultHours,
   demoDate,
   formatDate,
   formatShortDate,
@@ -102,8 +101,7 @@ const byTime = (a: Appointment, b: Appointment) =>
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 function Agenda() {
-  const { appointments, setAppointments, changeStatus, setNotification } = useDemo();
-  const hours = defaultHours;
+  const { appointments, setAppointments, changeStatus, setNotification, hours } = useDemo();
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
   const date = /^\d{4}-\d{2}-\d{2}$/.test(search.date ?? "") ? search.date! : demoDate;

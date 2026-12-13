@@ -16,9 +16,11 @@ import {
 } from "lucide-react";
 import {
   conversations,
+  defaultHours,
   initialAppointments,
   initialPrices,
   pets,
+  type DayHours,
   type Message,
   type Status,
 } from "../lib/petzap-demo";
@@ -31,15 +33,7 @@ function useDemoState() {
   const [reminders, setReminders] = useState<string[]>([]);
   const [messages, setMessages] = useState<Record<number, Message[]>>({});
   const [handoffs, setHandoffs] = useState<Record<number, boolean>>({ 1: true });
-  const [hours, setHours] = useState([
-    "Fechado",
-    "08:00–18:00",
-    "08:00–18:00",
-    "08:00–18:00",
-    "08:00–18:00",
-    "08:00–18:00",
-    "08:00–16:00",
-  ]);
+  const [hours, setHours] = useState<DayHours[]>(defaultHours);
   const changeStatus = (id: number, status: Status) =>
     setAppointments((prev) => prev.map((a) => (a.id === id ? { ...a, status } : a)));
   return {

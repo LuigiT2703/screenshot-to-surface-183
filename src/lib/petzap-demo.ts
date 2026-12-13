@@ -236,81 +236,109 @@ export function initialAppointments(): Appointment[] {
   return list.map((a, i) => ({ ...a, id: i + 1 }));
 }
 
-export const conversations = [
+/* ---------- conversas do WhatsApp ---------- */
+
+export type Message = { who: "tutor" | "bot" | "owner"; text: string; time: string };
+export type Conversation = { id: number; owner: string; pet: string; messages: Message[] };
+
+export const conversations: Conversation[] = [
   {
     id: 1,
     owner: "Mariana Silva",
     pet: "Luna",
-    time: "10:42",
-    needs: true,
-    preview: "Queria falar com alguém sobre o último banho.",
     messages: [
       {
         who: "tutor",
-        text: "Oi, a Luna voltou do último banho com a orelhinha vermelha. Queria entender o que aconteceu.",
+        time: "10:38",
+        text: "Oi. Busquei a Luna ontem e a orelhinha dela ficou vermelha. Não gostei nada.",
       },
       {
         who: "bot",
-        text: "Sinto muito por isso, Mariana. Vou chamar a pessoa responsável para cuidar desse assunto com você.",
+        time: "10:38",
+        text: "Oi, Mariana! Sinto muito pela Luna. Quero que isso seja olhado com cuidado. Pode me mandar uma foto da orelha?",
       },
-      { who: "bot", text: "Conversa encaminhada para o dono do banho e tosa." },
+      {
+        who: "tutor",
+        time: "10:40",
+        text: "Mandei agora. Mas eu queria falar com o responsável, não com robô.",
+      },
+      {
+        who: "bot",
+        time: "10:41",
+        text: "Entendo totalmente. Já chamei o responsável pelo banho e tosa para falar com você aqui mesmo. Ele responde em instantes.",
+      },
     ],
   },
   {
     id: 2,
     owner: "Ana Paula",
     pet: "Mel",
-    time: "10:35",
-    needs: false,
-    preview: "Perfeito! Sábado às 10h. Obrigada!",
     messages: [
-      { who: "tutor", text: "Oi! Quanto custa o banho para um pet de porte médio?" },
+      { who: "tutor", time: "08:12", text: "Oi! Quanto fica o banho de uma shih-tzu pequena?" },
       {
         who: "bot",
-        text: "Olá! O banho para porte médio custa R$ 60. Temos sábado às 10h ou às 14h. Qual fica melhor para você?",
+        time: "08:12",
+        text: "Oi, Ana! Aqui é o PetZap, assistente do Banho e Tosa Demo. Para porte P, o banho fica R$ 45 e o banho com tosa, R$ 75. Quer agendar?",
       },
-      { who: "tutor", text: "Pode ser sábado às 10h, para a Mel." },
+      { who: "tutor", time: "08:13", text: "Só o banho. Tem horário no sábado?" },
       {
         who: "bot",
-        text: "Combinado! Banho da Mel confirmado para sábado às 10h. Vamos te lembrar 24h antes. Até lá!",
+        time: "08:13",
+        text: "Tenho sim! Sábado, 19/12, os horários livres são 9h30, 10h ou 12h30. Qual fica melhor?",
       },
-      { who: "tutor", text: "Perfeito! Sábado às 10h. Obrigada!" },
+      { who: "tutor", time: "08:15", text: "10h, por favor. É pra Mel." },
+      {
+        who: "bot",
+        time: "08:15",
+        text: "Prontinho! Banho da Mel marcado para sábado, 19/12, às 10h. Valor: R$ 45. Te mando um lembrete 24h antes. Até lá!",
+      },
+      { who: "tutor", time: "08:16", text: "Perfeito, obrigada!" },
     ],
   },
   {
     id: 3,
     owner: "Carlos Eduardo",
     pet: "Thor",
-    time: "09:58",
-    needs: false,
-    preview: "O Thor já está pronto para buscar!",
     messages: [
-      { who: "tutor", text: "Bom dia! O Thor já terminou?" },
-      { who: "bot", text: "O Thor já está prontinho! Pode vir buscar." },
+      { who: "tutor", time: "11:02", text: "Bom dia! O Thor já terminou?" },
+      {
+        who: "bot",
+        time: "11:02",
+        text: "Bom dia, Carlos! Já sim. O Thor está prontinho e cheiroso. Pode vir buscar quando quiser, estamos abertos até as 18h.",
+      },
+      { who: "tutor", time: "11:05", text: "Show! Passo aí em 20 minutos." },
     ],
   },
   {
     id: 4,
     owner: "Beatriz Costa",
     pet: "Pipoca",
-    time: "09:20",
-    needs: false,
-    preview: "Banho da Pipoca confirmado para amanhã.",
     messages: [
-      { who: "bot", text: "Oi, Beatriz! Passando para lembrar do banho da Pipoca amanhã às 09h." },
-      { who: "tutor", text: "Confirmado! Estaremos aí." },
+      {
+        who: "bot",
+        time: "09:00",
+        text: "Oi, Beatriz! Lembrete do PetZap: amanhã, 15/12, às 9h, tem banho da Pipoca. Posso confirmar?",
+      },
+      { who: "tutor", time: "09:20", text: "Pode confirmar!" },
+      { who: "bot", time: "09:20", text: "Confirmado! Até amanhã, Pipoca." },
     ],
   },
   {
     id: 5,
     owner: "Fernanda Lima",
     pet: "Nina",
-    time: "Ontem",
-    needs: false,
-    preview: "Obrigada pelo cuidado com a Nina!",
     messages: [
-      { who: "tutor", text: "Obrigada pelo cuidado com a Nina!" },
-      { who: "bot", text: "Foi um prazer! Em 20 dias te chamamos para o próximo banho." },
+      {
+        who: "bot",
+        time: "10:05",
+        text: "Oi, Fernanda! A Nina já está prontinha e cheirosa. Pode vir buscar quando quiser.",
+      },
+      { who: "tutor", time: "10:30", text: "Obrigada pelo cuidado com a Nina! Ela amou." },
+      {
+        who: "bot",
+        time: "10:31",
+        text: "Que bom! Daqui a 20 dias eu te lembro do próximo banho.",
+      },
     ],
   },
 ];

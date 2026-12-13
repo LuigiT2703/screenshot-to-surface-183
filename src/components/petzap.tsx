@@ -19,6 +19,7 @@ import {
   initialAppointments,
   initialPrices,
   pets,
+  type Message,
   type Status,
 } from "../lib/petzap-demo";
 const Context = createContext<ReturnType<typeof useDemoState> | null>(null);
@@ -28,7 +29,7 @@ function useDemoState() {
   const [interval, setInterval] = useState(20);
   const [notification, setNotification] = useState("");
   const [reminders, setReminders] = useState<string[]>([]);
-  const [messages, setMessages] = useState<Record<number, { who: string; text: string }[]>>({});
+  const [messages, setMessages] = useState<Record<number, Message[]>>({});
   const [handoffs, setHandoffs] = useState<Record<number, boolean>>({ 1: true });
   const [hours, setHours] = useState([
     "Fechado",

@@ -12,15 +12,13 @@ import {
   Bell,
   Check,
   X,
-  Plus,
-  Menu,
-  Sparkles,
   ArrowRight,
 } from "lucide-react";
 import {
+  conversations,
   initialAppointments,
   initialPrices,
-  type Appointment,
+  pets,
   type Status,
 } from "../lib/petzap-demo";
 const Context = createContext<ReturnType<typeof useDemoState> | null>(null);
@@ -331,14 +329,26 @@ export function BotCard() {
   );
 }
 export function NeedYou() {
+  const { handoffs } = useDemo();
+  const waiting = conversations.filter((c) => handoffs[c.id]);
+  const first = waiting[0];
+  if (!first) return null;
+  const pet = pets.find((p) => p.name === first.pet);
   return (
-    <Link to="/conversas" className="need-you-card">
+    <Link to="/conversas" search={{ chat: first.id }} className="need-you-card">
       <span className="need-icon">
         <MessageCircle size={21} />
       </span>
       <div>
-        <strong>Uma conversa precisa de você</strong>
-        <p>Mariana, tutora da Luna, quer conversar.</p>
+        <strong>
+          {waiting.length === 1
+            ? "Uma conversa precisa de você"
+            : `${waiting.length} conversas precisam de você`}
+        </strong>
+        <p>
+          {first.owner.split(" ")[0]} está esperando sua resposta sobre {pet?.female ? "a" : "o"}{" "}
+          {first.pet}.
+        </p>
         <span>
           Responder agora <ArrowUpRight size={14} />
         </span>

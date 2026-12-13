@@ -92,10 +92,16 @@ const nav = [
 ];
 export function AppShell({ children }: { children: ReactNode }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
-  const { notification, setNotification } = useDemo();
+  const { notification, setNotification, handoffs } = useDemo();
   const [notice, setNotice] = useState(false);
   const [hydrated, setHydrated] = useState(false);
+  const pending = Object.values(handoffs).filter(Boolean).length;
   useEffect(() => setHydrated(true), []);
+  useEffect(() => {
+    if (!notification) return;
+    const timer = window.setTimeout(() => setNotification(""), 4500);
+    return () => window.clearTimeout(timer);
+  }, [notification, setNotification]);
   return (
     <div className="app-shell" data-testid={hydrated ? "app-ready" : "app-loading"}>
       <aside className="sidebar">
@@ -118,7 +124,9 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link key={n.to} to={n.to} className={`nav-item ${path === n.to ? "active" : ""}`}>
               <n.icon size={21} />
               {n.label}
-              {n.label === "Conversas" && <span className="nav-count">1</span>}
+              {n.label === "Conversas" && pending > 0 && (
+                <span className="nav-count">{pending}</span>
+              )}
             </Link>
           ))}
         </nav>
@@ -154,7 +162,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Brand />
           </Link>
           <div className="topbar-right">
-            <span className="demo-pill">Versão demonstrativa</span>
+            <span className="demo-pill">Modo demonstração</span>
             <button
               className="icon-button"
               aria-label="Notificações"
@@ -181,17 +189,26 @@ export function AppShell({ children }: { children: ReactNode }) {
           <span>PetZap · Modo demonstração</span>
         </footer>
       </div>
-      <nav className="bottom-nav">
+      <nav className="bottom-nav" aria-label="Navegação principal">
         {nav.map((n) => (
-          <Link key={n.to} to={n.to} className={path === n.to ? "active" : ""}>
-            <n.icon size={22} />
+          <Link
+            key={n.to}
+            to={n.to}
+            className={path === n.to ? "active" : ""}
+            aria-current={path === n.to ? "page" : undefined}
+          >
+            <span className="nav-icon">
+              <n.icon size={22} />
+              {n.label === "Conversas" && pending > 0 && (
+                <i aria-label="Conversa precisa de você" />
+              )}
+            </span>
             <span>{n.label}</span>
-            {n.label === "Conversas" && <i />}
           </Link>
         ))}
       </nav>
       {notification && (
-        <div role="status" className="toast">
+        <div role="status" className="toast" key={notification}>
           <Check size={20} />
           <span>{notification}</span>
           <button aria-label="Fechar aviso" onClick={() => setNotification("")}>

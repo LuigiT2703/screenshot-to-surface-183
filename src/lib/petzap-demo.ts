@@ -104,7 +104,7 @@ const notes = [
   "Tem medo de secador. Usar na temperatura baixa.",
   "Gosta de carinho e precisa de cuidado nas orelhas.",
   "Pele sensível: usar só o shampoo hipoalergênico.",
-  "Fica agitado no começo. Dar um tempinho pra ele se acostumar.",
+  "Precisa de um tempinho pra se acostumar antes do banho.",
 ];
 
 export const pets: Pet[] = petSeed.map(([name, female], i) => ({
@@ -215,6 +215,8 @@ export function initialAppointments(): Appointment[] {
     const date = addDays(demoDate, day);
     const times = day === 5 ? saturdayTimes : weekdayTimes.slice(0, 7 - (day % 3));
     times.forEach((time, i) => {
+      // Mel e Pipoca já têm horário combinado nas conversas (veja fix abaixo).
+      while (pet === 1 || pet === 5) pet = (pet % 20) + 1;
       list.push({
         date,
         time,
